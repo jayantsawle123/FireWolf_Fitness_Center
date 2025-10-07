@@ -1,0 +1,118 @@
+/* Trainers.css */
+
+.trainers-page {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  background: #f8f9fa;
+  padding: 80px 20px;
+  min-height: 100vh;
+}
+
+.trainers-page h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  background: linear-gradient(to right, #000, #333);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: fadeInDown 0.8s ease forwards;
+}
+
+.trainers-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  perspective: 1000px;
+}
+
+.trainer-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px 20px;
+  width: 260px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.trainer-card:nth-child(1) { animation-delay: 0.3s; }
+.trainer-card:nth-child(2) { animation-delay: 0.5s; }
+.trainer-card:nth-child(3) { animation-delay: 0.7s; }
+.trainer-card:nth-child(4) { animation-delay: 0.9s; }
+
+.trainer-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.trainer-img {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  background: #f4b40033;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.trainer-card h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.trainer-card p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .trainer-card {
+    width: 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  .trainers-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .trainer-card {
+    width: 90%;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trainers-page h1 { font-size: 2rem; }
+  .trainer-card h3 { font-size: 1.4rem; }
+  .trainer-card p { font-size: 0.95rem; }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .trainer-card { opacity: 1; transform: none; }
+}

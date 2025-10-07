@@ -1,0 +1,113 @@
+.page {
+  padding: 40px;
+  text-align: center;
+}
+
+.hero {
+  padding: 80px 20px;
+  /* background: blue; */
+  color: white;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.hero button {
+  padding: 12px 25px;
+  font-size: 16px;
+  background: #ff6a00;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hero button:hover {
+  background: rgb(255, 166, 0);
+}
+
+/* Plans */
+.plans {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.plan-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  width: 280px;
+  background: #fff;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.plan-card:hover {
+  transform: scale(1.05);
+}
+
+/* Trainers */
+.trainers {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.trainer-card {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  width: 220px;
+  background: #fff;
+  text-align: center;
+}
+
+/* Contact Form */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+input, textarea {
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+
+button {
+  padding: 12px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f4b400;
+}
+
+/* 🔥 Responsive Design */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .plans, .trainers {
+    flex-direction: column;
+    align-items: center;
+  }
+}
