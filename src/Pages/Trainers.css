@@ -1,118 +1,98 @@
-/* Trainers.css */
+/* Note: Assuming global variables like --color-primary, --color-background, 
+   --color-dark-gray, --color-secondary, --color-text-light, etc., are defined. */
 
+/* --- Main Page Container --- */
 .trainers-page {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  text-align: center;
-  background: #f8f9fa;
-  padding: 80px 20px;
-  min-height: 100vh;
+    background-color: var(--color-background, #0A0A0A);
+    color: var(--color-secondary, #FFFFFF);
+    padding: 5rem 1.5rem;
+    text-align: center;
 }
 
 .trainers-page h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 40px;
-  background: linear-gradient(to right, #000, #333);
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: fadeInDown 0.8s ease forwards;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-primary, #FF0000); /* Red accent */
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
+/* --- Trainers Grid Layout --- */
 .trainers-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 30px;
-  perspective: 1000px;
+    display: grid;
+    /* Responsive Grid: Minimum card width 280px */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
+/* --- Individual Trainer Card --- */
 .trainer-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 25px 20px;
-  width: 260px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(50px);
-  animation: fadeInUp 0.6s ease forwards;
+    background-color: var(--color-dark-gray, #1A1A1A);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 4px solid var(--color-primary); /* Red accent */
 }
-
-.trainer-card:nth-child(1) { animation-delay: 0.3s; }
-.trainer-card:nth-child(2) { animation-delay: 0.5s; }
-.trainer-card:nth-child(3) { animation-delay: 0.7s; }
-.trainer-card:nth-child(4) { animation-delay: 0.9s; }
 
 .trainer-card:hover {
-  transform: translateY(-10px) scale(1.05);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    transform: translateY(-5px); /* Subtle lift effect */
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.3); /* Red glow effect */
 }
 
+/* --- Trainer Image/Icon Placeholder (The '👤' emoji) --- */
 .trainer-img {
-  font-size: 4rem;
-  margin-bottom: 15px;
-  background: #f4b40033;
-  width: 80px;
-  height: 80px;
-  line-height: 80px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.trainer-card h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 5px;
-  color: #222;
-}
-
-.trainer-card p {
-  font-size: 1rem;
-  color: #555;
-  line-height: 1.5;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .trainer-card {
-    width: 45%;
-  }
-}
-
-@media (max-width: 768px) {
-  .trainers-grid {
-    flex-direction: column;
+    font-size: 4rem; 
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+    /* Circle background for better visual appeal */
+    background-color: #333;
+    width: 100px;
+    height: 100px;
+    line-height: 100px; 
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 25px;
-  }
-
-  .trainer-card {
-    width: 90%;
-    max-width: 400px;
-  }
 }
 
-@media (max-width: 480px) {
-  .trainers-page h1 { font-size: 2rem; }
-  .trainer-card h3 { font-size: 1.4rem; }
-  .trainer-card p { font-size: 0.95rem; }
+/* --- Trainer Name --- */
+.trainer-card h3 {
+    font-size: 1.8rem;
+    color: var(--color-secondary);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
 }
 
-/* Reduced motion for accessibility */
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .trainer-card { opacity: 1; transform: none; }
+/* --- Specialty (p tag) --- */
+.trainer-card p {
+    font-size: 1.1rem;
+    color: var(--color-primary); /* Highlight specialty with red */
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+/* --- Experience (small tag) --- */
+.trainer-card small {
+    display: block;
+    color: var(--color-text-light, #CCCCCC);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    .trainers-page h1 {
+        font-size: 2.5rem;
+    }
+
+    .trainers-grid {
+        gap: 1.5rem;
+    }
 }

@@ -1,176 +1,121 @@
+/* Note: Assuming global variables like --color-primary, --color-background, 
+   --color-dark-gray, --color-secondary, --color-text-light, etc., and utility 
+   classes (if any) are defined in index.css. */
+
 .contact-page {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  min-height: 100vh;
-  padding: 80px 20px;
-  text-align: center;
-  position: relative;
+    background-color: var(--color-background, #0A0A0A);
+    color: var(--color-secondary, #FFFFFF);
+    padding: 5rem 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center; /* Center the main content */
 }
 
+/* --- Main Heading --- */
 .contact-page h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 15px;
-  color: #222;
-  position: relative;
-  opacity: 0;
-  animation: fadeInDown 0.8s ease forwards;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-primary, #FF0000); /* Red accent */
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
 }
 
+/* --- Contact Details (p tags) --- */
 .contact-page p {
-  font-size: 1.2rem;
-  margin-bottom: 10px;
-  color: #555;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease 0.3s forwards;
+    font-size: 1.1rem;
+    color: var(--color-text-light, #CCCCCC);
+    margin-bottom: 0.5rem;
 }
 
+/* --- Contact Form Styling --- */
 .contact-form {
-  max-width: 500px;
-  margin: 40px auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  opacity: 0;
-  animation: fadeInUp 0.8s ease 0.6s forwards;
+    background-color: var(--color-dark-gray, #1A1A1A);
+    padding: 2.5rem;
+    margin-top: 3rem;
+    border-top: 5px solid var(--color-primary); /* Red accent border */
+    display: grid;
+    /* Two-column layout for desktop */
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    text-align: left; /* Align form content left */
 }
 
+/* Make Message/Status full width */
+.contact-form textarea,
+.contact-form button {
+    grid-column: 1 / -1; 
+}
+
+/* --- Form Inputs (input and textarea) --- */
 .contact-form input,
 .contact-form textarea {
-  padding: 15px 20px;
-  border: 1px solid #ccc;
-  border-radius: 50px;
-  font-size: 1rem;
-  resize: none;
-  transition: all 0.3s ease;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #333; 
+    border: 1px solid #555;
+    color: var(--color-secondary);
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--color-text-light);
+    opacity: 0.7;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: #f4b400;
-  outline: none;
-  box-shadow: 0 0 10px rgba(244, 180, 0, 0.3);
+    border-color: var(--color-primary); 
+    outline: none;
+    background-color: #2a2a2a;
 }
 
 .contact-form textarea {
-  min-height: 120px;
+    resize: vertical;
+    min-height: 120px;
 }
 
+/* --- Submit Button --- */
 .contact-form button {
-  padding: 16px 30px;
-  background: linear-gradient(to right, #000, #333);
-  color: white;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  font-size: 1.1rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.contact-form button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: all 0.6s ease;
+    /* Base style for Send Message button */
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 0.5rem;
 }
 
 .contact-form button:hover {
-  background: linear-gradient(to right, #f4b400, #ff8c00);
-  color: #000;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(244, 180, 0, 0.4);
+    background-color: #CC0000; 
+    transform: translateY(-2px);
 }
 
-.contact-form button:hover::before {
-  left: 100%;
-}
-
+/* --- Status Message --- */
 .contact-status {
-  margin-top: 20px;
-  font-weight: 600;
-  color: #000;
-  animation: fadeInUp 0.5s ease forwards;
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primary);
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .contact-page {
-    padding: 70px 20px;
-  }
-
-  .contact-page h1 {
-    font-size: 2.5rem;
-  }
-
-  .contact-page p {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .contact-page h1 {
-    font-size: 2.2rem;
-  }
-
-  .contact-form input,
-  .contact-form textarea {
-    font-size: 0.95rem;
-    padding: 14px 18px;
-  }
-
-  .contact-form button {
-    padding: 14px 25px;
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-page h1 {
-    font-size: 1.8rem;
-  }
-
-  .contact-page p {
-    font-size: 1rem;
-  }
-
-  .contact-form input,
-  .contact-form textarea {
-    font-size: 0.9rem;
-    padding: 12px 15px;
-  }
-
-  .contact-form button {
-    padding: 12px 20px;
-    font-size: 0.95rem;
-  }
+/* --- Responsive Design --- */
+@media (max-width: 650px) {
+    .contact-page h1 {
+        font-size: 3rem;
+    }
+    
+    .contact-form {
+        /* Mobile par form fields ko single column mein stack karein */
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        margin-top: 2rem;
+    }
 }

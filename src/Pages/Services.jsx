@@ -1,55 +1,83 @@
-import "./Services.css";
+import React from 'react';
+import './Services.css';
+
+// Service data for easy management and mapping
+const servicesData = [
+    {
+        title: "PERSONAL TRAINING",
+        icon: "💪", // Use an emoji or replace with an icon component
+        description: "One-on-one sessions tailored to your specific goals, ensuring maximum results and form correction.",
+    },
+    {
+        title: "GROUP FITNESS CLASSES",
+        icon: "🔥",
+        description: "High-energy classes like HIIT, Spin, and Yoga designed to motivate and build community strength.",
+    },
+    {
+        title: "NUTRITION CONSULTATION",
+        icon: "🥗",
+        description: "Expert guidance on diet planning, supplements, and lifestyle changes for sustainable health.",
+    },
+    {
+        title: "OPEN GYM ACCESS",
+        icon: "🏋️",
+        description: "24/7 access to our state-of-the-art equipment and full facility areas.",
+    },
+    {
+        title: "SPORTS MASSAGE & RECOVERY",
+        icon: "🧘",
+        description: "Professional recovery services to reduce muscle soreness and speed up regeneration.",
+    },
+    {
+        title: "ONLINE COACHING",
+        icon: "💻",
+        description: "Customized virtual training and check-ins for those who prefer to train remotely.",
+    },
+];
 
 const Services = () => {
-  return (
-    <div className="services-page">
-      {/* 🔥 Heading */}
-      <section className="services-header">
-        <h1>Our Premium Services</h1>
-        <p>World-class fitness solutions to help you achieve your goals 💪</p>
-      </section>
+    return (
+        <div className="services-page">
+            
+            {/* Services Hero Section */}
+            <section className="services-hero section-padding text-center">
+                <div className="container">
+                    <h1 className="text-primary">YOUR FITNESS ARSENAL</h1>
+                    <p className="services-subtitle">
+                        Explore the powerful services and programs designed to unlock your full potential at FireWolf.
+                    </p>
+                </div>
+            </section>
 
-      {/* 🔥 Services Cards */}
-      <section className="services-list">
-        <div className="service-card">
-          <h2>Personal Training</h2>
-          <p>1-on-1 sessions with certified trainers to meet your fitness goals.</p>
+            {/* Services Grid Section */}
+            <section className="services-grid-section section-padding">
+                <div className="container">
+                    <h2 className="section-heading text-center">OUR POWERFUL OFFERINGS</h2>
+                    <div className="services-grid">
+                        {servicesData.map((service, index) => (
+                            <div className="service-card" key={index}>
+                                <div className="service-icon">{service.icon}</div>
+                                <h3>{service.title}</h3>
+                                <p>{service.description}</p>
+                                <button className="btn-service">Learn More</button>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* CTA/Booking Section */}
+            <section className="cta-services section-padding text-center">
+                <div className="container">
+                    <h2 style={{ color: 'var(--color-secondary)' }}>READY TO TRAIN LIKE A WOLF?</h2>
+                    <p style={{ color: 'var(--color-text-light)', marginBottom: '2rem' }}>
+                        Book a free consultation today and map out your transformation plan.
+                    </p>
+                    <button className="btn-primary">BOOK CONSULTATION</button>
+                </div>
+            </section>
         </div>
-
-        <div className="service-card">
-          <h2>Yoga & Flexibility</h2>
-          <p>Enhance your mind-body balance with our expert yoga instructors.</p>
-        </div>
-
-        <div className="service-card">
-          <h2>CrossFit & HIIT</h2>
-          <p>High-intensity group training for strength, stamina, and endurance.</p>
-        </div>
-
-        <div className="service-card">
-          <h2>Nutrition Guidance</h2>
-          <p>Personalized meal & diet plans tailored to your body and goals.</p>
-        </div>
-
-        <div className="service-card">
-          <h2>Cardio & Endurance</h2>
-          <p>State-of-the-art equipment to boost your stamina and overall fitness.</p>
-        </div>
-
-        <div className="service-card">
-          <h2>Body Transformation Programs</h2>
-          <p>Custom programs for muscle gain, fat loss, and strength building.</p>
-        </div>
-      </section>
-
-      {/* 🔥 Call To Action */}
-      <section className="services-cta">
-        <h2>Ready to transform?</h2>
-        <p>Join FireWolf Fitness Center today and unleash your full potential!</p>
-        <button>Join Now</button>
-      </section>
-    </div>
-  );
+    );
 };
 
 export default Services;

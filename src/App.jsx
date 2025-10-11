@@ -8,6 +8,7 @@ import "./App.css";
 import Footer from "./Components/Footer";
 import Trainers from "./Pages/Trainers";
 import Services from "./Pages/Services";
+import Gallery from "./Components/Gallery";
 
 function App() {
   return (

@@ -1,40 +1,121 @@
-.gallery-section {
-    padding: 60px 20px;
-    background-color: #f8f8f8;
-    text-align: center;
+/* Note: Assuming global variables like --color-primary, --color-background, 
+   --color-dark-gray, etc., and utility classes like section-padding, btn-primary
+   are defined globally. */
+
+.section-padding-less {
+    padding: 3rem 0; /* Gallery ke liye thoda kam padding */
 }
 
-.section-title {
+/* --- Gallery Introduction Section --- */
+.gallery-intro {
+    background-color: var(--color-background);
+}
+
+.gallery-intro h2 {
     font-size: 2.5rem;
-    margin-bottom: 40px;
-    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.gallery-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin: 0 auto;
+    max-width: 800px;
+}
+
+/* --- Image Grid Section --- */
+.gallery-grid-section {
+    background-color: var(--color-background);
 }
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    /* Images ko tight grid mein rakhein (3 columns on desktop) */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px; /* Small gap between images */
+    margin-top: 2rem;
 }
 
+/* --- Individual Gallery Item --- */
 .gallery-item {
+    position: relative;
     overflow: hidden;
-    border-radius: 10px;
+    height: 300px; /* Uniform height for all images */
     cursor: pointer;
-    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .gallery-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Image ko fit karne ke liye */
     display: block;
-    transition: transform 0.3s;
+    transition: transform 0.4s ease-in-out;
 }
 
 .gallery-item:hover img {
-    transform: scale(1.1);
+    transform: scale(1.05); /* Zoom effect on hover */
 }
 
-.gallery-item:hover {
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+/* --- Image Overlay for Text/Effect --- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.4s ease;
+    border: 3px solid var(--color-primary); /* Red border on hover */
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    color: var(--color-secondary);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 1rem;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item:hover .overlay span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- CTA Section --- */
+.gallery-cta {
+    background-color: var(--color-dark-gray);
+    border-top: 1px solid #333;
+    padding-bottom: 4rem;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* Tablet par 2 columns */
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Mobile par 1 column */
+        gap: 20px;
+    }
+    
+    .gallery-item {
+        height: 250px; /* Mobile par height thodi kam */
+    }
 }

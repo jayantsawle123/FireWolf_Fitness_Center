@@ -23,7 +23,7 @@ const Trainers = () => {
       <div className="trainers-grid">
         {trainers.map((t, i) => (
           <div className="trainer-card" key={i}>
-            <div className="trainer-img">👤</div>
+            <div className="trainer-img"></div>
             <h3>{t.name}</h3>
             <p>{t.specialty}</p>
             <small>{t.experience}</small>

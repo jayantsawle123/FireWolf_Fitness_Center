@@ -1,113 +1,136 @@
-.page {
-  padding: 40px;
-  text-align: center;
-}
+/* --- App Component Styles --- */
 
-.hero {
-  padding: 80px 20px;
-  /* background: blue; */
-  color: white;
-}
-
-.hero h1 {
-  font-size: 40px;
-}
-
-.hero p {
-  font-size: 18px;
-  margin: 15px 0;
-}
-
-.hero button {
-  padding: 12px 25px;
-  font-size: 16px;
-  background: #ff6a00;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.hero button:hover {
-  background: rgb(255, 166, 0);
-}
-
-/* Plans */
-.plans {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.plan-card {
-  border: 1px solid #ccc;
-  padding: 20px;
-  border-radius: 10px;
-  width: 280px;
-  background: #fff;
-  text-align: center;
-  transition: 0.3s;
-}
-
-.plan-card:hover {
-  transform: scale(1.05);
-}
-
-/* Trainers */
-.trainers {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.trainer-card {
-  border: 1px solid #ccc;
-  padding: 20px;
-  border-radius: 10px;
-  width: 220px;
-  background: #fff;
-  text-align: center;
-}
-
-/* Contact Form */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 400px;
-  margin: 20px auto;
-}
-
-input, textarea {
-  padding: 10px;
-  border: 1px solid #aaa;
-  border-radius: 5px;
-}
-
-button {
-  padding: 12px;
-  background: black;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #f4b400;
-}
-
-/* 🔥 Responsive Design */
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 28px;
-  }
-  .hero p {
-    font-size: 16px;
-  }
-  .plans, .trainers {
+.App {
+    display: flex;
     flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* Main content ko stretch karne ke liye */
+}
+
+/* --- Navigation Bar (Header) --- */
+.header {
+    background-color: var(--color-background);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-dark-gray);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-  }
+}
+
+.logo {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--color-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* --- Hero Section (Firewolf jaisa Bold Look) --- */
+.hero-section {
+    background-color: var(--color-dark-gray);
+    color: var(--color-secondary);
+    padding: 8rem 0;
+    text-align: center;
+    min-height: 80vh; /* Achi height ke liye */
+    
+    /* Example: Background Image setup */
+    background-image: url('path/to/your/firewolf-image.jpg'); /* Apni image use karein */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    /* Dark overlay for better text readability */
+    box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.6); 
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 1rem;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin-bottom: 0.2em;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+    background-color: var(--color-dark-gray);
+    color: var(--color-text-light);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+/* --- Media Queries for Responsiveness in App.css --- */
+@media (max-width: 768px) {
+    
+    /* Hero Section Mobile adjustments */
+    .hero-section {
+        padding: 5rem 0;
+        min-height: 60vh;
+    }
+    
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    /* Simple Mobile Menu (Hamburger icon ki functionality aapko React mein implement karni hogi) */
+    .nav-links {
+        /* Hide links by default on mobile, ya simple stacking karein */
+        display: none; 
+    }
+    
+    .nav-content {
+        justify-content: center; /* Logo center mein */
+    }
 }

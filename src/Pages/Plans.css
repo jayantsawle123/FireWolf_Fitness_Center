@@ -1,118 +1,183 @@
-/* Plans.css */
+/* Note: Assuming global variables like --color-primary, --color-background, 
+   --color-dark-gray, etc., are defined in index.css. */
 
-.plans-page {
-  text-align: center;
-  padding: 80px 20px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #f8f9fa; /* light neutral background */
-  min-height: 100vh;
+/* --- Plan Hero/Intro Section (Agar aapne component mein intro rakha hai) --- */
+.plans-hero {
+    background-color: var(--color-dark-gray, #1A1A1A);
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+    text-align: center;
 }
 
-.plans-page h1 {
-  font-size: 3rem;
-  font-weight: 800;
-  margin-bottom: 50px;
-  background: linear-gradient(to right, #000, #444);
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: fadeInDown 0.8s ease forwards;
+.plans-hero h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.plans-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-text-light);
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+/* --- Plans Grid Section --- */
+.plans-grid-section {
+    background-color: var(--color-background);
+    padding: 5rem 0; /* Use section-padding defined globally */
+}
+
+.section-heading {
+    font-size: 2.5rem;
+    color: var(--color-secondary);
+    margin-bottom: 3rem;
+    text-align: center;
 }
 
 .plans-grid {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
+    display: grid;
+    /* Responsive Grid: Minimum card width 300px, max 3 cards */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    max-width: 1000px; /* Grid ko center mein rakhne ke liye */
+    margin: 0 auto;
 }
 
+/* --- Pricing Card Styling --- */
 .plan-card {
-  background: #fff;
-  border-radius: 16px;
-  padding: 35px 30px;
-  width: 300px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-  transition: all 0.4s ease;
-  position: relative;
-  opacity: 0;
-  transform: translateY(50px);
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-.plan-card:nth-child(1) { animation-delay: 0.3s; }
-.plan-card:nth-child(2) { animation-delay: 0.5s; }
-.plan-card:nth-child(3) { animation-delay: 0.7s; }
-
-.plan-card h2 {
-  font-size: 1.8rem;
-  margin-bottom: 10px;
-  color: #222;
-}
-
-.plan-card p {
-  color: #555;
-  margin-bottom: 20px;
-  font-size: 1rem;
-}
-
-.plan-card h3 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #f4b400;
-  margin-bottom: 25px;
-}
-
-.plan-card button {
-  padding: 16px 30px;
-  background: linear-gradient(to right, #000, #333);
-  color: #fff;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  width: 100%;
-  font-size: 1.1rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-}
-
-.plan-card button:hover {
-  background: linear-gradient(to right, #f4b400, #ff8c00);
-  color: #000;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(244,180,0,0.4);
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(50px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .plans-grid {
-    gap: 20px;
-  }
-  .plan-card {
-    width: 45%;
-  }
-}
-
-@media (max-width: 768px) {
-  .plans-grid {
+    background-color: var(--color-dark-gray);
+    color: var(--color-secondary);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border: 1px solid #333;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
     flex-direction: column;
-    align-items: center;
-  }
-  .plan-card {
-    width: 90%;
-  }
+    justify-content: space-between;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .plan-card { opacity: 1; transform: none; }
+/* Featured Plan (Ultimate Warrior type plan ke liye) */
+.plan-card.featured {
+    background-color: var(--color-primary); /* Primary Red background */
+    color: var(--color-background); /* Dark text on red */
+    transform: scale(1.05); /* Thoda bada dikhane ke liye */
+    box-shadow: 0 15px 30px rgba(255, 0, 0, 0.4);
+}
+
+.plan-card:hover {
+    transform: translateY(-10px); /* Lift effect on hover */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.plan-card.featured:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.6);
+}
+
+/* --- Card Header/Title --- */
+.plan-card h3 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.plan-card.featured h3 {
+    color: var(--color-background); /* Dark text on featured card */
+}
+
+/* --- Price Display --- */
+.price {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    margin: 1rem 0;
+    line-height: 1;
+}
+
+.plan-card.featured .price {
+    color: var(--color-background); /* Dark price on featured card */
+}
+
+.price span {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--color-text-light);
+}
+
+.plan-card.featured .price span {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Features List --- */
+.features-list {
+    list-style: none;
+    padding: 1rem 0 2rem;
+    text-align: left;
+    flex-grow: 1; /* List ko grow karne ke liye */
+}
+
+.features-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #333;
+    color: var(--color-text-light);
+    font-size: 1rem;
+}
+
+.plan-card.featured .features-list li {
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.3);
+    color: var(--color-background);
+    font-weight: 500;
+}
+
+.features-list li:last-child {
+    border-bottom: none;
+}
+
+/* Checkmark icon/emoji styling */
+.features-list li::before {
+    content: "✅";
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* --- Card Button --- */
+.plan-card .btn-primary {
+    /* Inherit global primary button style */
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.plan-card.featured .btn-primary {
+    /* Featured button inversion */
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+.plan-card.featured .btn-primary:hover {
+    background-color: #333;
+    color: var(--color-primary);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .plans-hero h1 {
+        font-size: 3rem;
+    }
+    
+    .plans-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .plans-grid {
+        /* Mobile par cards ko vertically stack karein */
+        grid-template-columns: 1fr;
+    }
+    
+    .plan-card.featured {
+        transform: scale(1); /* Mobile par large scale hatana */
+    }
 }

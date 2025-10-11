@@ -1,91 +1,176 @@
-.navbar {
-  width: 100%;
-  background: linear-gradient(90deg, #111, #1a1a1a);
-  color: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+/* Note: Yeh code assume karta hai ki aapke index.css mein
+   Global CSS Variables (jaise --color-primary, --color-background) defined hain.
+*/
+
+/* --- Navbar Header --- */
+.navbar-header {
+    background-color: var(--color-background); /* Deep dark background */
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-dark-gray, #1A1A1A); /* Subtle separator */
+    position: sticky; /* Navbar ko top par fix karne ke liye */
+    top: 0;
+    z-index: 2000; /* Ensure it stays on top of other content */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
-.navbar-container {
-  width: 100%; /* 🔥 full width stretch */
-  display: flex;
-  justify-content: space-between; /* logo extreme left, navlinks extreme right */
-  align-items: center;
-  padding: 12px 20px; /* space inside navbar */
-}
-
-/* 🔥 Logo */
-.logo a {
-  color: white;
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-.logo a:hover { color: #fff; }
-
-/* 🔥 Nav Links */
-.nav-links {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-}
-.nav-links a {
-  padding: 6px 12px;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
-  /* transition: all 0.3s ease; */
-}
-.nav-links a:hover,
-.nav-links a.active {
-  background: white;
-  color: black;
-  border-radius: 4px;
-  transform: translateY(-2px);
-}
-
-/* 🔥 Hamburger */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  cursor: pointer;
-  gap: 5px;
-  margin-left: 20px;
-}
-.hamburger span {
-  width: 26px;
-  height: 3px;
-  background-color: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-/* 🔥 Responsive */
-@media (max-width: 768px) {
-  .nav-links {
-    position: absolute;
-    top: 60px;
-    right: 0;
-    background-color: #111;
-    flex-direction: column;
-    width: 220px;
-    padding: 15px;
-    display: none;
-  }
-  .nav-links.open {
+.nav-content {
+    /* Container class for max-width and padding, assume it's defined globally */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
     display: flex;
-    animation: slideIn 0.3s ease forwards;
-  }
-
-  .hamburger { display: flex; }
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* 🔥 Animation */
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(50px); }
-  to { opacity: 1; transform: translateX(0); }
+/* --- Logo Styling --- */
+.logo {
+    font-family: var(--font-heading, 'Montserrat', sans-serif);
+    color: var(--color-secondary, #FFFFFF);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.logo-accent {
+    color: var(--color-primary, hwb(0 94% 4%)); /* Bright Red accent */
+    font-weight: 900;
+}
+
+/* --- Navigation Links (Desktop) --- */
+.nav-links ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--color-text-light, #CCCCCC);
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-secondary, #FFFFFF); /* White on hover */
+}
+
+/* Red underline effect on hover/active */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary, #FF0000);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Navbar Button (JOIN US) */
+.btn-nav {
+    /* Inherit style from a global button class if possible, or define locally */
+    background-color: var(--color-primary, #FF0000);
+    color: var(--color-secondary, #FFFFFF);
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 0.5rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-nav:hover {
+    background-color: #CC0000; /* Darker red on hover */
+}
+
+/* --- Hamburger Icon (Desktop mein hidden) --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-secondary, #FFFFFF);
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+/* --- Mobile Responsiveness (Screen size < 1024px) --- */
+@media (max-width: 1024px) {
+    /* Show hamburger */
+    .hamburger {
+        display: block;
+        z-index: 3000; /* Ensure icon is above the menu */
+    }
+
+    /* Hide links by default */
+    .nav-links {
+        position: absolute;
+        top: 100%; /* Navbar ke theek neeche */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-background);
+        border-top: 1px solid var(--color-dark-gray);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        max-height: 0; /* Menu ko collapse/hide karne ke liye */
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+    }
+
+    /* Show menu when 'open' class is applied */
+    .nav-links.open {
+        max-height: 400px; /* Adjust as needed */
+        padding-bottom: 1rem;
+    }
+    
+    .nav-links ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        width: 100%;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
+    }
+    
+    .nav-links a {
+        display: block;
+        width: 100%;
+    }
+
+    /* Center the button and remove margin */
+    .btn-nav {
+        margin: 1rem 0 0.5rem 0;
+        width: 80%;
+    }
+
+    /* Hamburger transformation (X-icon) */
+    .hamburger.open .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.open .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
 }

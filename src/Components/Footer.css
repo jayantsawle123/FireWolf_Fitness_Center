@@ -1,105 +1,124 @@
-.footer {
-  background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
-  color: #fff;
-  padding: 40px 20px 20px;
-  text-align: center;
+/* --- Footer Styling --- */
+
+.main-footer {
+    background-color: var(--color-dark-gray, #1A1A1A); /* Footer ke liye thoda dark background */
+    color: var(--color-text-light, #CCCCCC);
+    padding: 3rem 0;
+    border-top: 5px solid var(--color-primary, #FF0000); /* FireWolf ka Signature Red Border */
 }
 
-.footer-container {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 30px;
+.footer-content {
+    /* Grid layout for structured content */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    align-items: flex-start;
 }
 
-/* 🔥 Logo Section */
-.footer-logo h2 {
-  color: #f94d6a;
-  font-size: 1.8rem;
-  margin-bottom: 8px;
+/* --- Brand and Copyright Section --- */
+.footer-brand .footer-logo {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 2rem; /* Logo ko thoda bada rakha hai */
 }
 
-.footer-logo p {
-  color: #ccc;
-  font-size: 0.95rem;
-  margin-bottom: 15px;
+.footer-brand .copyright {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    opacity: 0.8;
 }
 
-/* 🔥 Social Icons */
-.footer-social {
-  display: flex;
-  gap: 15px;
-  justify-content: flex-start;
-  margin-top: 10px;
+.footer-brand .tagline {
+    font-style: italic;
+    color: var(--color-primary);
+    margin-top: 0.5rem;
+    font-weight: 600;
 }
 
-.footer-social a {
-  color: #fff;
-  font-size: 1.5rem;
-  transition: all 0.3s ease;
+/* --- Heading Styles --- */
+.main-footer h3 {
+    color: var(--color-secondary, #FFFFFF); /* White/Light heading */
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.footer-social a:hover {
-  color: #f94d6a;
-  transform: scale(1.2);
-  text-shadow: 0 0 8px #f94d6a;
-}
-
-/* 🔥 Quick Links */
-.footer-links h3,
-.footer-contact h3 {
-  color: #f94d6a;
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-}
-
+/* --- Link Sections --- */
 .footer-links ul {
-  list-style: none;
-  padding: 0;
+    list-style: none;
+    padding: 0;
 }
 
-.footer-links li {
-  margin-bottom: 8px;
-}
-
-.footer-links a {
-  color: #ccc;
-  text-decoration: none;
-  transition: all 0.3s ease;
+.footer-links a,
+.footer-contact p {
+    color: var(--color-text-light);
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.3s ease;
 }
 
 .footer-links a:hover {
-  color: #f94d6a;
-  text-decoration: underline;
+    color: var(--color-primary); /* Red hover effect */
 }
 
-/* 🔥 Contact Info */
-.footer-contact p {
-  color: #ccc;
-  margin: 6px 0;
+/* --- Social Media Icons --- */
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
-/* 🔥 Bottom Line */
-.footer-bottom {
-  margin-top: 30px;
-  border-top: 1px solid #333;
-  padding-top: 12px;
-  font-size: 0.9rem;
-  color: #aaa;
-}
-
-/* 🔥 Responsive */
-@media (max-width: 768px) {
-  .footer-container {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .footer-social {
+.social-icon {
+    display: inline-flex;
     justify-content: center;
-  }
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border: 2px solid var(--color-text-light);
+    color: var(--color-text-light);
+    border-radius: 50%;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.social-icon:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-secondary);
+}
+
+/* --- Responsive Layout (Mobile) --- */
+@media (max-width: 768px) {
+    .footer-content {
+        /* Mobile par columns ko stack karein */
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-links,
+    .footer-contact {
+        margin-bottom: 1.5rem;
+        /* Center list items on mobile */
+        text-align: center; 
+    }
+    
+    .footer-links ul {
+        display: inline-block; /* Helps in centering the list */
+        text-align: left;
+    }
+
+    .footer-social {
+        margin-top: 1rem;
+    }
+    
+    .social-icons {
+        justify-content: center; /* Icons ko center karein */
+    }
 }
